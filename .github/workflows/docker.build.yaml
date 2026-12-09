@@ -1,7 +1,7 @@
 name: Build
 on:
-  schedule:
-    - cron: '30 11 * * *'
+  # Started nightly by nightly.yaml on the default branch
+  workflow_dispatch:
   push:
     branches-ignore:
       - '**'
@@ -34,8 +34,9 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
+          # Only the newest major version (v8) is tagged latest
           flavor: |
-            latest=true
+            latest=false
           images: |
             flownative/redis
             harbor.flownative.io/docker/redis
