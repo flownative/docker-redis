@@ -1,0 +1,23 @@
+name: Nightly build
+on:
+  # Schedules only run from the default branch, so this workflow starts the
+  # build of every maintained major version on its own branch
+  schedule:
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [ v7, v8 ]
+    steps:
+      - name: Start build on ${{ matrix.branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.branch }}
+        run: gh workflow run docker.build.yaml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
