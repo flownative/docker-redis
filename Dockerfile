@@ -11,7 +11,7 @@ LABEL org.label-schema.vendor="Flownative GmbH"
 # Redis
 # Latest versions: https://packages.debian.org/trixie/redis-server
 
-ENV REDIS_VERSION="5:8.0.2-3+deb13u2" \
+ENV REDIS_VERSION="5:8.0.2-3+deb13u3" \
     REDIS_BASE_PATH=/opt/flownative/redis \
     PATH="/opt/flownative/redis/bin:$PATH" \
     LOG_DEBUG=false
